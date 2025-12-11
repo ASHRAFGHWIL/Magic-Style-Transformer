@@ -217,5 +217,12 @@ export const STYLE_PRESETS: StylePreset[] = [
     description: 'فتى يقود موتوسايكل هوندا حديث في شوارع شبرا وقت الغروب',
     thumbnailUrl: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=400&h=400',
     prompt: 'Cinematic 8K shot of a 12-year-old boy (keeping facial features of source image) driving a modern black Honda motorcycle in Shubra, Cairo. Warm sunset colors, dust particles glowing in light, vibrant urban energy, authentic Egyptian street texture, reflections on the motorcycle\'s metallic body, slight camera shake for realism, shallow depth of field, expressive mood, narrative atmosphere.'
+  },
+  {
+    id: 'shubra_bicycle',
+    name: 'دراجة هوندا في شبرا',
+    description: 'فتى يقود دراجة هوائية هوندا في شوارع شبرا',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1532298229144-0ec0c57e3681?auto=format&fit=crop&w=400&h=400',
+    prompt: 'A cinematic 8K shot of a 12-year-old boy (keeping facial features of source image) riding a brand-new black and red Honda bicycle in Shubra, Cairo. Warm sunset hues, dust particles glowing in the light, vibrant urban energy, an authentic Egyptian streetscape, reflections on the bicycle\'s metal frame, subtle camera shake for realism, shallow depth of field, expressive mood, and a narrative atmosphere.'
   }
 ];

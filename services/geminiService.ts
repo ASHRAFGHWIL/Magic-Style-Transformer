@@ -7,7 +7,7 @@ const ai = new GoogleGenAI({ apiKey: API_KEY });
 
 /**
  * Generates a new image based on a source image and a text prompt.
- * Uses the `gemini-3-pro-image-preview` model for high-quality results.
+ * Uses the `gemini-2.5-flash-image` model for standard generation.
  */
 export const generateStyledImage = async (
   base64SourceImage: string,
@@ -38,8 +38,7 @@ export const generateStyledImage = async (
       const mimeType = base64SourceImage.match(/data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+).*,.*/)?.[1] || 'image/jpeg';
 
       const response = await ai.models.generateContent({
-        // Updated to Pro model for better adherence to complex prompts and high quality
-        model: 'gemini-3-pro-image-preview',
+        model: 'gemini-2.5-flash-image',
         contents: {
           parts: [
              // Order matters: Image first for editing/transformation context
@@ -54,18 +53,14 @@ export const generateStyledImage = async (
             },
           ],
         },
-        config: {
-           // Request high quality output
-           imageConfig: {
-             imageSize: '2K'
-           }
-        }
+        // Remove high-res config which is specific to Pro models
+        config: {}
       });
 
       // Check if candidates exist
       if (!response.candidates || response.candidates.length === 0) {
          console.error("No candidates returned. Response:", response);
-         throw new Error("لم يتمكن النموذج من توليد الصورة. قد يكون المحتوى محظوراً لسبب أمني أو غير مدعوم.");
+         throw new Error("لم يتمكن النموذج من توليد الصورة. حاول مرة أخرى.");
       }
 
       // Iterate through parts to find the image
@@ -81,7 +76,7 @@ export const generateStyledImage = async (
         }
       }
 
-      // If text is returned but no image (sometimes happens if model refuses to gen image but explains why)
+      // If text is returned but no image
       const textPart = parts.find(p => p.text);
       if (textPart && textPart.text) {
           console.warn("Model returned text instead of image:", textPart.text);
@@ -92,7 +87,6 @@ export const generateStyledImage = async (
 
     } catch (error: any) {
       console.error("Gemini API Error:", error);
-      // Pass through user-friendly errors
       throw new Error(error.message || "حدث خطأ أثناء معالجة الصورة. الرجاء المحاولة مرة أخرى.");
     }
   });

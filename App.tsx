@@ -54,7 +54,8 @@ function App() {
       const generatedImageBase64 = await generateStyledImage(sourceImage, style.prompt);
       setResultImage(generatedImageBase64);
     } catch (err: any) {
-      setError(err.message || 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.');
+      const errorMessage = err.message || 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.';
+      setError(errorMessage);
     } finally {
       setIsLoading(false);
       setSelectedStyleId(null);
@@ -77,6 +78,7 @@ function App() {
     setError(null);
   };
 
+  // Main App Interface
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-20 transition-colors duration-300">
       {/* Header */}
@@ -88,17 +90,19 @@ function App() {
             </div>
             <div>
               <h1 className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">محول الأنماط السحري</h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">مدعوم بواسطة Gemini 2.5</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">مدعوم بواسطة Gemini</p>
             </div>
           </div>
           
-          <button 
-            onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
-            aria-label="Toggle Dark Mode"
-          >
-            {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
+          <div className="flex items-center gap-3">
+            <button 
+              onClick={toggleTheme}
+              className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+              aria-label="Toggle Dark Mode"
+            >
+              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -106,7 +110,7 @@ function App() {
         
         {/* Error Message */}
         {error && (
-          <div className="mb-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 rounded-xl flex items-center gap-3" role="alert">
+          <div className="mb-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 rounded-xl flex items-center gap-3 animate-fade-in" role="alert">
             <span className="block sm:inline">{error}</span>
           </div>
         )}
