@@ -98,5 +98,26 @@ export const STYLE_PRESETS: StylePreset[] = [
     description: 'تحويل الرسومات اليدوية إلى فن رقمي متقن',
     thumbnailUrl: 'https://images.unsplash.com/photo-1582201942988-13e60e4556ee?auto=format&fit=crop&w=400&h=400',
     prompt: 'Transform this manual watercolor sketch into a refined digital artwork. Keep the essence of the original strokes but clean up imperfections, enhance the colors, sharpen the details, and give it a professional digital art finish. High resolution, artistic, polished watercolor style.'
+  },
+  {
+    id: 'professional_realism',
+    name: 'واقعية احترافية',
+    description: 'تحويل الصورة إلى نسخة طبيعية وواقعية بدقة عالية',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&h=400',
+    prompt: 'Transform the provided reference image into a polished and high-quality version, appearing natural, realistic, and professionally enhanced. High fidelity, photorealistic, 8k resolution, cinematic lighting, sharp details.'
+  },
+  {
+    id: 'wooden_carving',
+    name: 'نحت خشبي فاخر',
+    description: 'قاعدة مكتب خشبية مع نحت ثلاثي الأبعاد وخط ديواني',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1611090001007-440266fb65eb?auto=format&fit=crop&w=400&h=400',
+    prompt: 'Transform the subject into a luxurious handcrafted wooden desk ornament. The person\'s face is realistically carved in 3D relief into a rich, polished wooden base. Next to it is a matching wooden pen holder. Deeply engraved Diwani Arabic calligraphy text "الاستاذ مالك غويل" is integrated into the wood design. High-end product photography, warm lighting, detailed wood grain texture, professional office aesthetic.'
+  },
+  {
+    id: 'hdr_glow',
+    name: 'بورتريه HDR درامي',
+    description: 'إضاءة زرقاء وبرتقالية مع تأثير توهج ومظهر سينمائي',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?auto=format&fit=crop&w=400&h=400',
+    prompt: 'Create a close-up portrait of the person in the uploaded image, ensuring the facial features remain exactly the same without any alteration. Apply dramatic blue and orange lighting, casting bold, directional shadows on the face. Tight composition framing the head and upper torso. The subject should look calm and contemplative. Apply an HDR technique with a soft glow effect, high contrast, and cinematic atmosphere.'
   }
 ];
